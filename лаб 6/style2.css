@@ -1,0 +1,385 @@
+/* CSS RESET - do not remove */
+/* Reset default browser styles and provide a consistent starting point */
+html {
+  box-sizing: border-box;
+  font-size: 16px;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
+body, h1, h2, h3, h4, h5, h6, p, ol, ul {
+  margin: 0;
+  padding: 0;
+  font-weight: lighter;
+}
+
+/* Set the font */
+body {
+  font-family: "Helvetica", sans-serif;
+  background-color: #f5f5f5;
+  margin: 0;
+  padding: 20px;
+}
+
+.container {
+  width: 60%;
+  background-color: #FFFFFF;
+  color: #333;
+  padding: 40px;
+  margin: -20px auto 0 auto;
+  box-sizing: border-box;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.header-banner {
+  position: relative;
+  margin: 0 auto;
+  width: 60%;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 8px 8px 0 0;
+}
+
+.header-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.header-text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 2.5rem;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9);
+  width: 90%;
+}
+
+/* Стили для информационной панели */
+.info-panel {
+  display: flex;
+  justify-content: space-around;
+  background-color: #f9f5f0;
+  border-radius: 16px;
+  padding: 30px;
+  margin: 30px 0 40px 0;
+  box-shadow: 0 6px 20px rgba(139, 69, 19, 0.1);
+  border: 2px solid #e0c9af;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  padding: 0 20px;
+  transition: transform 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.info-item:hover {
+  transform: translateY(-8px);
+}
+
+.info-item:hover .info-icon {
+  opacity: 0;
+}
+
+.info-item:hover .info-icon-hover {
+  opacity: 1;
+}
+
+.info-icon-container {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin-bottom: 20px;
+}
+
+.info-icon, .info-icon-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 0.3s ease;
+}
+
+.info-icon {
+  opacity: 1;
+}
+
+.info-icon-hover {
+  opacity: 0;
+}
+
+.info-text {
+  font-size: 1.5rem;
+  color: #8b4513;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.info-label {
+  font-size: 1.1rem;
+  color: #a0522d;
+  font-weight: 500;
+}
+
+/* Общие стили для контейнера с рецептом */
+.recipe-container {
+  font-family: 'Georgia', serif;
+  line-height: 1.7;
+  color: #333;
+}
+
+/* Заголовок рецепта */
+.recipe-title {
+  font-size: 2.8rem;
+  color: #8b4513;
+  text-align: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px dashed #e0c9af;
+  font-weight: 700;
+}
+
+/* Основной текст */
+.recipe-intro {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+  color: #555;
+  text-align: justify;
+}
+
+/* Разделительная линия */
+.recipe-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, #d4a574, transparent);
+  margin: 40px 0;
+  border: none;
+}
+
+/* Подзаголовки */
+.recipe-subtitle {
+  font-size: 1.8rem;
+  color: #a0522d;
+  margin: 35px 0 20px;
+  padding-left: 15px;
+  border-left: 4px solid #d4a574;
+}
+
+/* Списки ингредиентов */   
+.recipe-ingredients {
+  list-style-type: none;
+  padding-left: 0;
+  margin-bottom: 40px;
+}
+
+.recipe-ingredients li {
+  padding: 12px 0 12px 40px;
+  border-bottom: 1px solid #f0e6db;
+  position: relative;
+  font-size: 1.1rem;
+  margin-bottom: 15px;
+}
+
+.recipe-ingredients li:before {
+  content: "•";
+  color: #d4a574;
+  font-size: 2rem;
+  position: absolute;
+  left: 15px;
+  top: 6px;
+}
+
+/* Стиль для подпунктов (вложенные списки) */
+.recipe-ingredients ul {
+  list-style-type: none;
+  padding-left: 30px;
+  margin-top: 10px;
+}
+
+.recipe-ingredients ul li {
+  padding-left: 25px;
+  border-bottom: none;
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+
+.recipe-ingredients ul li:before {
+  content: "◦";
+  color: #b8860b;
+  font-size: 1.5rem;
+  left: 5px;
+}
+
+/* Блок приготовления */
+.recipe-steps {
+  counter-reset: step-counter;
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.recipe-steps li {
+  counter-increment: step-counter;
+  padding: 18px 0 18px 70px;
+  border-bottom: 1px solid #f0e6db;
+  margin-bottom: 10px;
+  position: relative;
+  font-size: 1.1rem;
+}
+
+.recipe-steps li:before {
+  /*content: counter(step-counter);background-color: #d4a574;*/
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  
+  color: white;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+/* Финальное сообщение */
+.recipe-final {
+  text-align: center;
+  font-size: 1.5rem;
+  color: #8b4513;
+  margin-top: 50px;
+  padding-top: 20px;
+  border-top: 2px dashed #e0c9af;
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+  
+  .container, .header-banner {
+    width: 95%;
+  }
+  
+  .header-banner {
+    height: 200px;
+  }
+  
+  .header-text {
+    font-size: 1.8rem;
+  }
+  
+  .info-panel {
+    flex-direction: column;
+    gap: 30px;
+    padding: 25px;
+  }
+  
+  .info-item {
+    padding: 15px 0;
+    border-bottom: 1px solid #e0c9af;
+  }
+  
+  .info-item:last-child {
+    border-bottom: none;
+  }
+  
+  .info-icon-container {
+    width: 70px;
+    height: 70px;
+  }
+  
+  .recipe-title {
+    font-size: 2.2rem;
+  }
+  
+  .recipe-subtitle {
+    font-size: 1.5rem;
+  }
+  
+  .recipe-ingredients li,
+  .recipe-steps li {
+    padding-left: 35px;
+  }
+  
+  .recipe-steps li:before {
+    left: 0;
+  }
+}
+/* Стили для вложенных списков шагов приготовления */
+.recipe-substeps {
+    list-style-type: none;
+    padding-left: 25px;
+    margin-top: 10px;
+}
+
+.recipe-substeps li {
+    padding: 8px 0 8px 25px;
+    position: relative;
+    font-size: 1rem;
+    color: #555;
+    border-bottom: none;
+    margin-bottom: 5px;
+}
+
+.recipe-substeps li:before {
+    content: "•";
+    color: #d4a574;
+    position: absolute;
+    left: 0;
+    top: 8px;
+    font-size: 1.2rem;
+}
+
+/* Обновленные стили для основных шагов */
+.recipe-steps li {
+    counter-increment: step-counter;
+    padding: 20px 0 20px 70px;
+    border-bottom: 1px solid #f0e6db;
+    margin-bottom: 15px;
+    position: relative;
+    font-size: 1.1rem;
+}
+
+.recipe-steps li:before {
+    /*content: counter(step-counter);background-color: #d4a574;*/
+    position: absolute;
+    left: 15px;
+    top: 20px;
+    transform: none;
+    
+    color: rgb(1, 1, 1);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* Убрать границу у последнего элемента */
+.recipe-steps li:last-child {
+    border-bottom: none;
+}
